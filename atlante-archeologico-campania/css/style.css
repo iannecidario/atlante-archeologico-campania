@@ -165,14 +165,68 @@ h2 {
   border-bottom: 1px solid var(--color-border);
 }
 
-.placeholder-map {
-  min-height: 60vh;
+.map {
+  min-height: 0;
+  height: 100%;
+  background: var(--color-night);
+}
+
+.site-marker {
   display: grid;
   place-items: center;
-  color: var(--color-muted);
-  background:
-    linear-gradient(rgba(199, 164, 75, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(199, 164, 75, 0.08) 1px, transparent 1px),
-    var(--color-night);
-  background-size: 42px 42px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--marker-color, var(--color-pompeian));
+  color: var(--color-text);
+  box-shadow: 0 8px 22px var(--color-shadow);
+}
+
+.site-marker::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background: rgba(199, 164, 75, 0.28);
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background: var(--color-gold);
+  color: #111111;
+  font-weight: 800;
+}
+
+.leaflet-control,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  color: var(--color-text);
+  background: var(--color-panel);
+}
+
+.leaflet-control-attribution {
+  color: #222222;
+}
+
+.leaflet-control-zoom a {
+  color: #111111;
+}
+
+.leaflet-control-custom {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: var(--color-gold);
+  color: #111111;
+  font-weight: 900;
 }

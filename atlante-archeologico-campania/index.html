@@ -40,12 +40,12 @@
           </div>
           <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
         </div>
-        <div class="placeholder-map" role="img" aria-label="Area dedicata alla mappa interattiva">
-          <p>La mappa Leaflet sarà caricata nella fase successiva.</p>
-        </div>
+        <div id="map" class="map" aria-label="Mappa dei siti archeologici"></div>
       </section>
     </main>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="js/app.js" type="module"></script>
   </body>
 </html>
