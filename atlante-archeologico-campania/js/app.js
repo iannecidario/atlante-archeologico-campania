@@ -1,3 +1,4 @@
+import { initializeFilters } from "./filters.js";
 import { initializeMap, resetInitialView } from "./map.js";
 import { initializeSearch } from "./search.js";
 import { closeSidebar } from "./sidebar.js";
@@ -16,6 +17,7 @@ enterButton?.addEventListener("click", async () => {
 
   if (!mapReady) {
     await initializeMap();
+    initializeFilters();
     initializeSearch();
     mapReady = true;
   }

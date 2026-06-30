@@ -41,8 +41,34 @@
           <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
         </div>
         <form class="control-panel" role="search" aria-label="Ricerca siti archeologici">
-          <label for="siteSearch">Ricerca</label>
-          <input id="siteSearch" type="search" placeholder="Cerca sito, comune, periodo..." autocomplete="off">
+          <div class="field">
+            <label for="siteSearch">Ricerca</label>
+            <input id="siteSearch" type="search" placeholder="Cerca sito, comune, periodo..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="provinceFilter">Provincia</label>
+            <select id="provinceFilter">
+              <option value="">Tutte</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="typeFilter">Tipologia</label>
+            <select id="typeFilter">
+              <option value="">Tutte</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="municipalityFilter">Comune</label>
+            <select id="municipalityFilter">
+              <option value="">Tutti</option>
+            </select>
+          </div>
+          <fieldset class="quick-filters" aria-label="Filtri rapidi">
+            <label><input type="checkbox" id="unescoFilter"> UNESCO</label>
+            <label><input type="checkbox" id="parkFilter"> Parco</label>
+            <label><input type="checkbox" id="museumFilter"> Museo</label>
+            <label><input type="checkbox" id="areaFilter"> Area</label>
+          </fieldset>
           <p id="resultCount" aria-live="polite">Tutti i siti visibili</p>
         </form>
         <div id="map" class="map" aria-label="Mappa dei siti archeologici"></div>
