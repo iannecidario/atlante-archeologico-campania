@@ -1,0 +1,16 @@
+:root {
+  --color-bg: #111111;
+  --color-panel: #1B1B1B;
+  --color-text: #F5F5F5;
+  --color-muted: #BDB8AD;
+  --color-gold: #C7A44B;
+  --color-pompeian: #A4342A;
+  --color-night: #20334D;
+  --color-border: rgba(245, 245, 245, 0.14);
+  --color-shadow: rgba(0, 0, 0, 0.42);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", Arial, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --transition: 180ms ease;
+}

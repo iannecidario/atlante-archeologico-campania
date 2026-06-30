@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlante archeologico interattivo della Campania con mappa, schede dei siti e filtri storici.">
+    <title>Atlante Archeologico Interattivo della Campania</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Salta all'atlante</a>
+
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__overlay"></div>
+      <header class="hero__header">
+        <img src="images/logo.svg" alt="" class="hero__logo" width="54" height="54">
+        <span>Atlante Campania</span>
+      </header>
+      <div class="hero__content">
+        <p class="eyebrow">Paesaggi, città antiche, musei e parchi archeologici</p>
+        <h1 id="hero-title">Atlante Archeologico della Campania</h1>
+        <p class="hero__subtitle">Una mappa interattiva per esplorare siti, cronologie e fonti istituzionali del patrimonio archeologico campano.</p>
+        <button class="primary-action" id="enterAtlas" type="button">Entra nell'Atlante</button>
+      </div>
+    </section>
+
+    <main class="app is-hidden" id="app" aria-label="Applicazione cartografica">
+      <section class="map-shell" aria-label="Mappa archeologica della Campania">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Atlante interattivo</p>
+            <h2>Campania archeologica</h2>
+          </div>
+          <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
+        </div>
+        <div class="placeholder-map" role="img" aria-label="Area dedicata alla mappa interattiva">
+          <p>La mappa Leaflet sarà caricata nella fase successiva.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js" type="module"></script>
+  </body>
+</html>
