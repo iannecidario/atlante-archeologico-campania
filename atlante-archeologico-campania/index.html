@@ -40,6 +40,11 @@
           </div>
           <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
         </div>
+        <form class="control-panel" role="search" aria-label="Ricerca siti archeologici">
+          <label for="siteSearch">Ricerca</label>
+          <input id="siteSearch" type="search" placeholder="Cerca sito, comune, periodo..." autocomplete="off">
+          <p id="resultCount" aria-live="polite">Tutti i siti visibili</p>
+        </form>
         <div id="map" class="map" aria-label="Mappa dei siti archeologici"></div>
       </section>
       <aside class="site-sidebar" id="siteSidebar" aria-label="Scheda sito archeologico" aria-hidden="true">

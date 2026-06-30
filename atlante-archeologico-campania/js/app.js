@@ -1,4 +1,5 @@
 import { initializeMap, resetInitialView } from "./map.js";
+import { initializeSearch } from "./search.js";
 import { closeSidebar } from "./sidebar.js";
 
 const enterButton = document.querySelector("#enterAtlas");
@@ -9,12 +10,13 @@ const closeSidebarButton = document.querySelector("#closeSidebar");
 
 let mapReady = false;
 
-enterButton?.addEventListener("click", () => {
+enterButton?.addEventListener("click", async () => {
   hero.classList.add("is-hidden");
   app.classList.remove("is-hidden");
 
   if (!mapReady) {
-    initializeMap();
+    await initializeMap();
+    initializeSearch();
     mapReady = true;
   }
 });
