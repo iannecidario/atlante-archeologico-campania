@@ -1,9 +1,11 @@
 import { initializeMap, resetInitialView } from "./map.js";
+import { closeSidebar } from "./sidebar.js";
 
 const enterButton = document.querySelector("#enterAtlas");
 const hero = document.querySelector("#home");
 const app = document.querySelector("#app");
 const homeViewButton = document.querySelector("#homeViewButton");
+const closeSidebarButton = document.querySelector("#closeSidebar");
 
 let mapReady = false;
 
@@ -18,3 +20,4 @@ enterButton?.addEventListener("click", () => {
 });
 
 homeViewButton?.addEventListener("click", resetInitialView);
+closeSidebarButton?.addEventListener("click", closeSidebar);

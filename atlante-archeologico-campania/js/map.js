@@ -61,7 +61,12 @@ export function renderMarkers(features) {
     const marker = L.marker([lat, lng], {
       icon: createSiteIcon(props.tipologia)
     });
-    marker.bindPopup(`<strong>${props.nome}</strong><br>${props.periodoStorico}`);
+    marker.bindPopup(createPopupContent(props));
+    marker.on("popupopen", () => {
+      const button = document.querySelector(`[data-open-site="${props.id}"]`);
+      button?.addEventListener("click", () => openSidebar(feature));
+    });
+    marker.on("click", () => openSidebar(feature));
     clusterLayer.addLayer(marker);
   });
 }
@@ -98,3 +103,5 @@ function addResetControl() {
 
   map.addControl(new ResetControl());
 }
+import { createPopupContent } from "./popup.js";
+import { openSidebar } from "./sidebar.js";
