@@ -38,9 +38,12 @@
             <p class="eyebrow">Atlante interattivo</p>
             <h2>Campania archeologica</h2>
           </div>
-          <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
+          <div class="topbar-actions">
+            <button class="icon-text-button mobile-only" id="toggleFilters" type="button" aria-expanded="false" aria-controls="controls">Filtri</button>
+            <button class="icon-text-button" id="homeViewButton" type="button">Vista iniziale</button>
+          </div>
         </div>
-        <form class="control-panel" role="search" aria-label="Ricerca siti archeologici">
+        <form class="control-panel" id="controls" role="search" aria-label="Ricerca siti archeologici">
           <div class="field">
             <label for="siteSearch">Ricerca</label>
             <input id="siteSearch" type="search" placeholder="Cerca sito, comune, periodo..." autocomplete="off">

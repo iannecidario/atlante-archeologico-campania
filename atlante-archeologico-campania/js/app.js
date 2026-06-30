@@ -2,6 +2,7 @@ import { initializeFilters } from "./filters.js";
 import { initializeMap, resetInitialView } from "./map.js";
 import { initializeSearch } from "./search.js";
 import { closeSidebar } from "./sidebar.js";
+import { initializeMobileControls } from "./ui.js";
 
 const enterButton = document.querySelector("#enterAtlas");
 const hero = document.querySelector("#home");
@@ -25,3 +26,4 @@ enterButton?.addEventListener("click", async () => {
 
 homeViewButton?.addEventListener("click", resetInitialView);
 closeSidebarButton?.addEventListener("click", closeSidebar);
+initializeMobileControls();
