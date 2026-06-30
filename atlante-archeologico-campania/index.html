@@ -88,6 +88,15 @@
           </div>
         </form>
         <div id="map" class="map" aria-label="Mappa dei siti archeologici"></div>
+        <section class="legend" id="legend" aria-label="Legenda della mappa">
+          <button class="legend__toggle" id="legendToggle" type="button" aria-expanded="true">Legenda</button>
+          <div class="legend__content">
+            <span><i style="--marker-color: #A4342A"></i> Parco archeologico</span>
+            <span><i style="--marker-color: #20334D"></i> Museo</span>
+            <span><i style="--marker-color: #7D6B34"></i> Area archeologica</span>
+            <span><i class="cluster-dot"></i> Cluster automatico</span>
+          </div>
+        </section>
       </section>
       <aside class="site-sidebar" id="siteSidebar" aria-label="Scheda sito archeologico" aria-hidden="true">
         <button class="sidebar-close" id="closeSidebar" type="button" aria-label="Chiudi scheda">×</button>

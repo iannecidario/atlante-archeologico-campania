@@ -45,3 +45,9 @@ export function closeSidebar() {
   sidebar?.classList.remove("is-open");
   sidebar?.setAttribute("aria-hidden", "true");
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeSidebar();
+  }
+});
