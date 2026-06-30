@@ -1,4 +1,5 @@
 import { getAllFeatures, renderMarkers } from "./map.js";
+import { closeMobileControls } from "./ui.js";
 
 const controls = {
   province: document.querySelector("#provinceFilter"),
@@ -36,6 +37,7 @@ export function initializeFilters() {
     control.addEventListener("change", () => {
       state[key] = control.type === "checkbox" ? control.checked : control.value;
       applyCurrentFilters();
+      closeMobileControls();
     });
   });
 
@@ -47,6 +49,7 @@ export function initializeFilters() {
       item.classList.toggle("is-active", item === button);
     });
     applyCurrentFilters();
+    closeMobileControls();
   });
 
   applyCurrentFilters();

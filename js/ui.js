@@ -1,5 +1,6 @@
 const toggleFiltersButton = document.querySelector("#toggleFilters");
 const controls = document.querySelector("#controls");
+const mobileControlsQuery = window.matchMedia("(max-width: 720px)");
 
 export function initializeMobileControls() {
   toggleFiltersButton?.addEventListener("click", () => {
@@ -13,4 +14,11 @@ export function initializeMobileControls() {
       toggleFiltersButton?.setAttribute("aria-expanded", "false");
     }
   });
+}
+
+export function closeMobileControls() {
+  if (!mobileControlsQuery.matches) return;
+
+  controls?.classList.remove("is-open");
+  toggleFiltersButton?.setAttribute("aria-expanded", "false");
 }
