@@ -243,6 +243,33 @@ h2 {
   border-bottom: 1px solid var(--color-border);
 }
 
+.timeline {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.15rem;
+  scrollbar-color: var(--color-gold) #151515;
+}
+
+.timeline button {
+  flex: 0 0 auto;
+  min-height: 2.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  padding: 0 0.85rem;
+  font-weight: 800;
+}
+
+.timeline button.is-active,
+.timeline button:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: #111111;
+}
+
 .field {
   display: grid;
   gap: 0.3rem;

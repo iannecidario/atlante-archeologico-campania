@@ -8,6 +8,7 @@ const controls = {
   park: document.querySelector("#parkFilter"),
   museum: document.querySelector("#museumFilter"),
   area: document.querySelector("#areaFilter"),
+  timeline: document.querySelector("#timeline"),
   count: document.querySelector("#resultCount")
 };
 
@@ -20,6 +21,8 @@ const state = {
   park: false,
   museum: false,
   area: false
+  ,
+  period: ""
 };
 
 export function initializeFilters() {
@@ -29,11 +32,21 @@ export function initializeFilters() {
   populateSelect(controls.municipality, uniqueValues(features, "comune"));
 
   Object.entries(controls).forEach(([key, control]) => {
-    if (!control || key === "count") return;
+    if (!control || key === "count" || key === "timeline") return;
     control.addEventListener("change", () => {
       state[key] = control.type === "checkbox" ? control.checked : control.value;
       applyCurrentFilters();
     });
+  });
+
+  controls.timeline?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-period]");
+    if (!button) return;
+    state.period = button.dataset.period;
+    controls.timeline.querySelectorAll("button").forEach((item) => {
+      item.classList.toggle("is-active", item === button);
+    });
+    applyCurrentFilters();
   });
 
   applyCurrentFilters();
@@ -61,8 +74,9 @@ function matchesState(feature) {
   const parkMatch = !state.park || props.parcoArcheologico;
   const museumMatch = !state.museum || props.museo;
   const areaMatch = !state.area || props.areaArcheologica;
+  const periodMatch = !state.period || props.periodoStorico === state.period;
 
-  return textMatch && provinceMatch && typeMatch && municipalityMatch && unescoMatch && parkMatch && museumMatch && areaMatch;
+  return textMatch && provinceMatch && typeMatch && municipalityMatch && unescoMatch && parkMatch && museumMatch && areaMatch && periodMatch;
 }
 
 function searchableText(props) {
